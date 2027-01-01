@@ -1,2 +1,2 @@
-tokenizers>=0.13.2
-prompt_toolkit
+tokenizers==1.0.1
+prompt_toolkit==3.0.53

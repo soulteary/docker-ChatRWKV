@@ -1,8 +1,9 @@
-FROM nvcr.io/nvidia/pytorch:23.02-py3
+FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-devel
 LABEL org.opencontainers.image.authors="soulteary@gmail.com"
 
-RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple && \
-    pip install huggingface_hub
+RUN apt-get update && apt-get install -y --no-install-recommends git && \
+    rm -rf /var/lib/apt/lists/*
+RUN python -m pip install --no-cache-dir huggingface-hub==2.9.0 nvidia-ml-py==13.620.70
 WORKDIR /app
 RUN cat > /get-models.py <<EOF
 from huggingface_hub import hf_hub_download
@@ -12,8 +13,8 @@ EOF
 
 RUN python /get-models.py && \
     rm -rf /get-models.py && \
-    pip install ninja gradio && \
-    pip install rwkv==0.7.1 --index-url=https://pypi.org/simple
+    python -m pip install ninja==1.13.2 gradio==6.34.0 && \
+    python -m pip install rwkv==0.8.32 tokenizers==1.0.1
 
 RUN git clone https://huggingface.co/spaces/BlinkDL/ChatRWKV-gradio/ ChatRWKV && \
     cd ChatRWKV && git checkout 699bb36437cd15ef8da05c4f392f4ab3ea6be65d

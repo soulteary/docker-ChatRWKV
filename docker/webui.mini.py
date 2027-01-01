@@ -111,7 +111,7 @@ Arrange the given numbers in ascending order.
 iface = gr.Interface(
     fn=infer,
     description=f'''{desc} *** <b>Please try examples first (bottom of page)</b> *** (edit them to use your question). Demo limited to ctxlen {ctx_limit}.''',
-    allow_flagging="never",
+    flagging_mode="never",
     inputs=[
         gr.Textbox(lines=10, label="Prompt", value="Here's a short cyberpunk sci-fi adventure story. The story's main character is an artificial human created by a company called OpenBot.\n\nThe Story:\n"),  # prompt
         gr.Slider(10, 200, step=10, value=150),  # token_count
