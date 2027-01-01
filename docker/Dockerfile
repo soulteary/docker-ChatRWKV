@@ -14,7 +14,7 @@ EOF
 RUN python /get-models.py && \
     rm -rf /get-models.py && \
     python -m pip install ninja==1.13.2 gradio==6.34.0 && \
-    python -m pip install rwkv==0.8.32 tokenizers==1.0.1
+    python -m pip install rwkv==0.8.32 tokenizers==0.23.3
 
 RUN git clone https://huggingface.co/spaces/BlinkDL/ChatRWKV-gradio/ ChatRWKV && \
     cd ChatRWKV && git checkout 699bb36437cd15ef8da05c4f392f4ab3ea6be65d
